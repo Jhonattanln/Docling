@@ -15,16 +15,23 @@ from pathlib import Path
 from tempfile import mkdtemp
 from langchain_milvus import Milvus
 
+# Loading environment variables
 load_dotenv()
 
-endpoint = os.getenv("ENDPOINT_URL")
-deployment = os.getenv("DEPLOYMENT_NAME")
-subscription_key = os.getenv("AZURE_OPENAI_API_KEY")
+# Getting credentials from environment
+endpoint = str(os.getenv("ENDPOINT_URL"))
+deployment = str(os.getenv("DEPLOYMENT_NAME"))
+subscription_key = str(os.getenv("AZURE_OPENAI_API_KEY"))
 
-# Azure client for OpenAI
+# Debug prints to verify environment variables are loaded
+print(f"Endpoint available: {bool(endpoint)}")
+print(f"Deployment available: {bool(deployment)}")
+print(f"API Key available: {bool(subscription_key and subscription_key != 'None')}")
+
+# Using credentials with the Azure OpenAI client
 llm = AzureChatOpenAI(
     azure_deployment=deployment,
-    api_key=subscription_key,
+    api_key=subscription_key,  # Use the already loaded variable instead of calling os.getenv again
     api_version="2024-05-01-preview",
     azure_endpoint=endpoint
 )
